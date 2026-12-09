@@ -319,114 +319,161 @@ export default function ProjectDetail() {
           </div>
 
           {/* ΔΕΞΙΑ ΣΤΗΛΗ: Sticky Media */}
-          <div className="w-full lg:w-[65%] sticky top-24 h-[80vh] relative flex items-center justify-center">
-            {uniqueFeatures.map((uniqueFeature) => {
-              const isActive =
-                activeFeature.mediaUrl === uniqueFeature.mediaUrl;
+          <div className="w-full lg:w-[65%] sticky top-24 h-[80vh] relative flex items-center justify-center p-4 md:p-8">
+            {/* 1. IFRAME (MAC WINDOW ΓΙΑ WEB) - Σταθερό πλαίσιο */}
+            {activeFeature.type === "iframe" && (
+              <div className="w-full h-full bg-white rounded-3xl border border-zinc-200/60 shadow-2xl overflow-hidden flex flex-col">
+                <div className="h-10 bg-zinc-100 border-b border-zinc-200/60 flex items-center px-4 gap-2 shrink-0">
+                  <div className="w-3 h-3 rounded-full bg-red-400"></div>
+                  <div className="w-3 h-3 rounded-full bg-amber-400"></div>
+                  <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
+                </div>
+                <div className="relative flex-1 w-full h-full bg-white">
+                  {uniqueFeatures
+                    .filter((f) => f.type === "iframe")
+                    .map((uniqueFeature) => {
+                      const isActive =
+                        activeFeature.mediaUrl === uniqueFeature.mediaUrl;
+                      return (
+                        <motion.iframe
+                          key={uniqueFeature.mediaUrl}
+                          src={uniqueFeature.mediaUrl}
+                          title={uniqueFeature.title.en}
+                          initial={false}
+                          animate={{ opacity: isActive ? 1 : 0 }}
+                          transition={{ duration: 0.35 }}
+                          className={`absolute inset-0 w-full h-full border-none bg-white ${
+                            isActive
+                              ? "pointer-events-auto z-10"
+                              : "pointer-events-none z-0"
+                          }`}
+                        />
+                      );
+                    })}
+                </div>
+              </div>
+            )}
 
-              return (
-                <motion.div
-                  key={uniqueFeature.mediaUrl}
-                  initial={false}
-                  animate={{
-                    opacity: isActive ? 1 : 0,
-                    scale: isActive ? 1 : 0.95,
-                  }}
-                  transition={{ duration: 0.4 }}
-                  className={`absolute inset-0 w-full h-full flex items-center justify-center p-4 md:p-8 ${isActive ? "pointer-events-auto z-10" : "pointer-events-none z-0"}`}
-                >
-                  {/* ΑΝ ΕΙΝΑΙ IFRAME (MAC WINDOW ΓΙΑ WEB) */}
-                  {uniqueFeature.type === "iframe" && (
-                    <div className="w-full h-full bg-white rounded-3xl border border-zinc-200/60 shadow-2xl overflow-hidden flex flex-col">
-                      <div className="h-10 bg-zinc-100 border-b border-zinc-200/60 flex items-center px-4 gap-2 shrink-0">
-                        <div className="w-3 h-3 rounded-full bg-red-400"></div>
-                        <div className="w-3 h-3 rounded-full bg-amber-400"></div>
-                        <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
-                      </div>
-                      <iframe
-                        src={uniqueFeature.mediaUrl}
-                        className="w-full h-full border-none bg-white"
-                        title={uniqueFeature.title.en}
-                      />
-                    </div>
-                  )}
+            {/* 2. DESKTOP ΕΦΑΡΜΟΓΗ (MONITOR) - Σταθερό πλαίσιο */}
+            {activeFeature.type === "monitor" && (
+              <div className="relative flex flex-col items-center justify-center max-w-[850px] shrink-0">
+                <div className="relative bg-zinc-900 rounded-[1.2rem] p-[12px] pb-[16px] shadow-2xl flex items-center justify-center z-10 w-fit h-fit max-w-full">
+                  <div className="absolute bottom-2 right-4 w-1.5 h-1.5 bg-blue-500 rounded-full shadow-[0_0_5px_rgba(59,130,246,0.8)] z-20"></div>
 
-                  {/* ΑΝ ΕΙΝΑΙ DESKTOP ΕΦΑΡΜΟΓΗ (MONITOR) */}
-                  {uniqueFeature.type === "monitor" && (
-                    <div className="relative flex flex-col items-center justify-center max-w-[850px] shrink-0">
-                      {/* Οθόνη Monitor - Το Bezel έχει καμπύλες, η οθόνη είναι τετράγωνη */}
-                      <div className="relative bg-zinc-900 rounded-[1.2rem] p-[12px] pb-[16px] shadow-2xl flex items-center justify-center z-10 w-fit h-fit max-w-full">
-                        {/* Ενδεικτικό λαμπάκι λειτουργίας (κάτω δεξιά στο bezel) */}
-                        <div className="absolute bottom-2 right-4 w-1.5 h-1.5 bg-blue-500 rounded-full shadow-[0_0_5px_rgba(59,130,246,0.8)] z-20"></div>
-
-                        {/* Εσωτερικό πάνελ με ΑΥΣΤΗΡΑ ΓΩΝΙΕΣ - Αγκαλιάζει την εικόνα */}
-                        <div className="relative bg-black flex items-center justify-center w-fit h-fit rounded-none overflow-hidden">
-                          <img
+                  {/* Εσωτερικό πάνελ: οι εικόνες πατάνε η μία πάνω στην άλλη με crossfade */}
+                  <div className="relative bg-black grid w-fit h-fit rounded-none overflow-hidden">
+                    {uniqueFeatures
+                      .filter((f) => f.type === "monitor")
+                      .map((uniqueFeature) => {
+                        const isActive =
+                          activeFeature.mediaUrl === uniqueFeature.mediaUrl;
+                        return (
+                          <motion.img
+                            key={uniqueFeature.mediaUrl}
                             src={uniqueFeature.mediaUrl}
                             alt={uniqueFeature.title.en}
-                            className="block w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-none"
+                            initial={false}
+                            animate={{ opacity: isActive ? 1 : 0 }}
+                            transition={{ duration: 0.35 }}
+                            className={`col-start-1 row-start-1 block w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-none ${
+                              isActive ? "z-10" : "z-0 pointer-events-none"
+                            }`}
                           />
-                        </div>
-                      </div>
+                        );
+                      })}
+                  </div>
+                </div>
+                <div className="w-16 h-8 bg-gradient-to-b from-zinc-800 to-zinc-700 shadow-inner z-0 -mt-1"></div>
+                <div className="w-48 h-3 bg-zinc-400 rounded-t-xl shadow-[0_4px_10px_rgba(0,0,0,0.2)] border-b border-zinc-500 z-0"></div>
+              </div>
+            )}
 
-                      {/* Λαιμός Βάσης */}
-                      <div className="w-16 h-8 bg-gradient-to-b from-zinc-800 to-zinc-700 shadow-inner z-0 -mt-1"></div>
-                      {/* Βάση (Πόδι) */}
-                      <div className="w-48 h-3 bg-zinc-400 rounded-t-xl shadow-[0_4px_10px_rgba(0,0,0,0.2)] border-b border-zinc-500 z-0"></div>
-                    </div>
-                  )}
+            {/* 3. ΚΑΘΕΤΟ ΚΙΝΗΤΟ (ANDROID PORTRAIT) - Σταθερό πλαίσιο */}
+            {activeFeature.type === "mobile-portrait" && (
+              <div className="relative rounded-[2.5rem] border-[8px] border-black shadow-2xl bg-black w-fit h-fit flex shrink-0">
+                <div className="absolute -right-[11px] top-24 w-1 h-20 bg-zinc-800 rounded-r-md"></div>
+                <div className="absolute -right-[11px] top-48 w-1 h-12 bg-zinc-800 rounded-r-md"></div>
 
-                  {/* ΑΝ ΕΙΝΑΙ ΚΑΘΕΤΟ ΚΙΝΗΤΟ (ANDROID PORTRAIT) */}
-                  {uniqueFeature.type === "mobile-portrait" && (
-                    <div className="relative rounded-[2.5rem] border-[8px] border-black shadow-2xl bg-black w-fit h-fit flex shrink-0">
-                      {/* Πλαϊνά Κουμπιά Android: Ένταση (Πάνω) & Power (Κάτω) */}
-                      <div className="absolute -right-[11px] top-24 w-1 h-20 bg-zinc-800 rounded-r-md"></div>
-                      <div className="absolute -right-[11px] top-48 w-1 h-12 bg-zinc-800 rounded-r-md"></div>
-
-                      {/* Οθόνη - Αγκαλιάζει ακριβώς το image */}
-                      <div className="relative bg-zinc-100 rounded-[2rem] overflow-hidden flex items-center justify-center w-fit h-fit">
-                        {/* Android Punch-hole Camera (Μικρή Τελεία) */}
-                        <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-black rounded-full z-20 shadow-[inset_0_-1px_2px_rgba(255,255,255,0.1)]"></div>
-                        <img
+                <div className="relative bg-zinc-100 rounded-[2rem] overflow-hidden grid w-fit h-fit">
+                  <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-black rounded-full z-20 shadow-[inset_0_-1px_2px_rgba(255,255,255,0.1)]"></div>
+                  {uniqueFeatures
+                    .filter((f) => f.type === "mobile-portrait")
+                    .map((uniqueFeature) => {
+                      const isActive =
+                        activeFeature.mediaUrl === uniqueFeature.mediaUrl;
+                      return (
+                        <motion.img
+                          key={uniqueFeature.mediaUrl}
                           src={uniqueFeature.mediaUrl}
                           alt={uniqueFeature.title.en}
-                          className="block w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-[2rem]"
+                          initial={false}
+                          animate={{ opacity: isActive ? 1 : 0 }}
+                          transition={{ duration: 0.35 }}
+                          className={`col-start-1 row-start-1 block w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-[2rem] ${
+                            isActive ? "z-10" : "z-0 pointer-events-none"
+                          }`}
                         />
-                      </div>
-                    </div>
-                  )}
+                      );
+                    })}
+                </div>
+              </div>
+            )}
 
-                  {/* ΑΝ ΕΙΝΑΙ ΟΡΙΖΟΝΤΙΟ ΚΙΝΗΤΟ (ANDROID LANDSCAPE) */}
-                  {uniqueFeature.type === "mobile-landscape" && (
-                    <div className="relative rounded-[2.5rem] border-[8px] border-black shadow-2xl bg-black w-fit h-fit flex shrink-0">
-                      {/* Πάνω Κουμπιά: Ένταση (Αριστερά) & Power (Δεξιά) */}
-                      <div className="absolute -top-[11px] left-24 w-20 h-1 bg-zinc-800 rounded-t-md"></div>
-                      <div className="absolute -top-[11px] left-48 w-12 h-1 bg-zinc-800 rounded-t-md"></div>
+            {/* 4. ΟΡΙΖΟΝΤΙΟ ΚΙΝΗΤΟ (ANDROID LANDSCAPE) - Σταθερό πλαίσιο */}
+            {activeFeature.type === "mobile-landscape" && (
+              <div className="relative rounded-[2.5rem] border-[8px] border-black shadow-2xl bg-black w-fit h-fit flex shrink-0">
+                <div className="absolute -top-[11px] left-24 w-20 h-1 bg-zinc-800 rounded-t-md"></div>
+                <div className="absolute -top-[11px] left-48 w-12 h-1 bg-zinc-800 rounded-t-md"></div>
 
-                      {/* Οθόνη - Αγκαλιάζει ακριβώς το image */}
-                      <div className="relative bg-zinc-100 rounded-[2rem] overflow-hidden flex items-center justify-center w-fit h-fit">
-                        {/* Android Punch-hole Camera (Αριστερά στο κέντρο) */}
-                        <div className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-black rounded-full z-20 shadow-[inset_0_-1px_2px_rgba(255,255,255,0.1)]"></div>
-                        <img
+                <div className="relative bg-zinc-100 rounded-[2rem] overflow-hidden grid w-fit h-fit">
+                  <div className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-black rounded-full z-20 shadow-[inset_0_-1px_2px_rgba(255,255,255,0.1)]"></div>
+                  {uniqueFeatures
+                    .filter((f) => f.type === "mobile-landscape")
+                    .map((uniqueFeature) => {
+                      const isActive =
+                        activeFeature.mediaUrl === uniqueFeature.mediaUrl;
+                      return (
+                        <motion.img
+                          key={uniqueFeature.mediaUrl}
                           src={uniqueFeature.mediaUrl}
                           alt={uniqueFeature.title.en}
-                          className="block w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-[2rem]"
+                          initial={false}
+                          animate={{ opacity: isActive ? 1 : 0 }}
+                          transition={{ duration: 0.35 }}
+                          className={`col-start-1 row-start-1 block w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-[2rem] ${
+                            isActive ? "z-10" : "z-0 pointer-events-none"
+                          }`}
                         />
-                      </div>
-                    </div>
-                  )}
+                      );
+                    })}
+                </div>
+              </div>
+            )}
 
-                  {/* ΑΠΛΗ ΕΙΚΟΝΑ */}
-                  {uniqueFeature.type === "image" && (
-                    <img
-                      src={uniqueFeature.mediaUrl}
-                      alt={uniqueFeature.title.en}
-                      className="w-full h-full object-cover rounded-3xl shadow-xl border border-zinc-200/60"
-                    />
-                  )}
-                </motion.div>
-              );
-            })}
+            {/* 5. ΑΠΛΗ ΕΙΚΟΝΑ */}
+            {activeFeature.type === "image" && (
+              <div className="relative w-full h-full">
+                {uniqueFeatures
+                  .filter((f) => f.type === "image")
+                  .map((uniqueFeature) => {
+                    const isActive =
+                      activeFeature.mediaUrl === uniqueFeature.mediaUrl;
+                    return (
+                      <motion.img
+                        key={uniqueFeature.mediaUrl}
+                        src={uniqueFeature.mediaUrl}
+                        alt={uniqueFeature.title.en}
+                        initial={false}
+                        animate={{ opacity: isActive ? 1 : 0 }}
+                        transition={{ duration: 0.35 }}
+                        className={`absolute inset-0 w-full h-full object-cover rounded-3xl shadow-xl border border-zinc-200/60 ${
+                          isActive ? "z-10" : "z-0 pointer-events-none"
+                        }`}
+                      />
+                    );
+                  })}
+              </div>
+            )}
           </div>
         </div>
       </div>
