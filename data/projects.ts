@@ -3,7 +3,7 @@ export type BilingualText = { en: string; el: string };
 export type ProjectFeature = {
   title: BilingualText;
   description: BilingualText;
-  type: "iframe" | "image";
+  type: "iframe" | "image" | "mobile-portrait" | "mobile-landscape" | "monitor";
   mediaUrl: string;
 };
 
@@ -24,6 +24,7 @@ export type Ecosystem = {
   techStack: string[];
   liveUrl?: string;
   githubUrl?: string;
+  repositories?: { name: string; url: string }[];
   apps: SubApp[];
 };
 
@@ -42,7 +43,17 @@ export const projectsData: Ecosystem[] = [
     ],
     releaseDate: "2026-09",
     platforms: ["Web"],
-    techStack: ["Next.js", "Prisma", "Tailwind CSS", "PostgreSQL", "Stripe"],
+    techStack: [
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "PostgreSQL",
+      "Prisma",
+      "Neon",
+      "Vercel",
+      "Stripe API",
+      "Remove.bg API",
+    ],
     liveUrl: "https://barbershop-demo-theta.vercel.app",
     githubUrl: "https://github.com/TChasiotis/barbershop-cms",
     apps: [
@@ -156,9 +167,29 @@ export const projectsData: Ecosystem[] = [
     ],
     releaseDate: "2025-11",
     platforms: ["Web", "Mobile"],
-    techStack: ["React", "Kotlin", "Tailwind CSS", "PostgreSQL"],
+    techStack: [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "SQLite",
+      "Drizzle",
+      "Turso",
+      "Cloudflare",
+      "Gemini API",
+      "Kotlin",
+      "React-Native",
+      "Expo",
+    ],
     liveUrl: "https://zucchero.gr",
-    githubUrl: "https://github.com/TChasiotis/zucchero.cafe",
+    repositories: [
+      { name: "Web App", url: "https://github.com/TChasiotis/zucchero.cafe" },
+      { name: "Waiter PDA", url: "https://github.com/TChasiotis/zucchero_pda" },
+      {
+        name: "Admin Dashboard",
+        url: "https://github.com/TChasiotis/zucchero_admin",
+      },
+    ],
     apps: [
       {
         id: "customer-web",
@@ -210,16 +241,368 @@ export const projectsData: Ecosystem[] = [
       },
       {
         id: "waiter-pda",
-        title: { en: "Waiter PDA", el: "Σύστημα PDA" },
+        title: { en: "Waiter PDA App", el: "Σύστημα PDA" },
         features: [
           {
-            title: { en: "Fast Order Taking", el: "Λήψη Παραγγελιών" },
+            title: { en: "Live Table Management", el: "Διαχείριση Τραπεζιών" },
             description: {
-              en: "Mobile optimized interface tailored for high-speed restaurant environments.",
-              el: "Περιβάλλον βελτιστοποιημένο για κινητά, ιδανικό για τις γρήγορες ταχύτητες του καταστήματος.",
+              en: "A robust landscape UI tailored for fast-paced environments. Waiters can instantly monitor table statuses (Free, In Progress, Completed) and syncs in real-time.",
+              el: "Οριζόντιο UI φτιαγμένο για ταχύτητα. Οι σερβιτόροι ελέγχουν άμεσα την κατάσταση (Ελεύθερο, Σε Επεξεργασία) με συγχρονισμό σε πραγματικό χρόνο.",
             },
-            type: "image",
-            mediaUrl: "/images/zucchero-pda.jpg",
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-tables.jpg",
+          },
+          {
+            title: { en: "Fast-Paced Ordering", el: "Γρήγορη Παραγγελιοληψία" },
+            description: {
+              en: "An intuitive digital catalog categorized for speed. Large tap targets reduce errors during rush hours.",
+              el: "Ένας διαισθητικός κατάλογος βελτιστοποιημένος για ταχύτητα. Μεγάλα κουμπιά που ελαχιστοποιούν τα λάθη στις ώρες αιχμής.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-menu.jpg",
+          },
+          {
+            title: { en: "Advanced Modifiers", el: "Προσαρμογή Προϊόντος" },
+            description: {
+              en: "Handling complex business logic seamlessly. Staff can customize sweetener types, milk options, or add specific extras with a single tap.",
+              el: "Διαχείριση πολύπλοκης λογικής με ευκολία. Προσαρμογή τύπου γλυκαντικού, γάλακτος, επικάλυψης και επιπλέον σημειώσεων.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-modifiers.jpg",
+          },
+          {
+            title: { en: "Order Dispatch", el: "Αποστολή & Καλάθι" },
+            description: {
+              en: "Reviewing the current order before dispatch. The system automatically calculates totals and handles initial receipt requests.",
+              el: "Επισκόπηση της παραγγελίας πριν την αποστολή στο παρασκευαστήριο, με αυτόματο υπολογισμό συνόλων.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-cart.jpg",
+          },
+          {
+            title: {
+              en: "Service Tracking",
+              el: "Παρακολούθηση Σερβιρίσματος",
+            },
+            description: {
+              en: "Waiters can check off items as they are served, ensuring no product is left behind while managing large tables.",
+              el: 'Δυνατότητα "τσεκαρίσματος" (Σερβιρίστηκε) ανά είδος, ώστε να μην ξεχαστεί κανένα προϊόν στα μεγάλα τραπέζια.',
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-serve.jpg",
+          },
+          {
+            title: { en: "Dynamic Checkout Routing", el: "Επιλογή Πληρωμής" },
+            description: {
+              en: "When a table is ready to leave, the system prompts the waiter to choose between a collective payment or splitting the bill.",
+              el: "Όταν το τραπέζι κλείνει, το σύστημα δρομολογεί έξυπνα τον σερβιτόρο να επιλέξει: Πληρωμή Μαζί ή Ξεχωριστά.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-payment-choice.jpg",
+          },
+          {
+            title: {
+              en: "Active Order Management",
+              el: "Διαχείριση Ενεργής Παραγγελίας",
+            },
+            description: {
+              en: "Waiters can edit or remove items on the fly. The system visually tracks item-level payment methods (Cash/Card) using clear indicators, keeping the table state perfectly organized.",
+              el: "Άμεση επεξεργασία ή αφαίρεση ειδών. Το σύστημα παρακολουθεί οπτικά τον τρόπο πληρωμής (Μετρητά/Κάρτα) ανά είδος, διατηρώντας την πλήρη εικόνα του τραπεζιού.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-processing.jpg",
+          },
+          {
+            title: { en: "Granular Split Bills", el: "Ανεξάρτητα Split Bills" },
+            description: {
+              en: "Enterprise-level checkout. Waiters can split payments per item, assigning different payment methods (Cash/Card) and issuing partial receipts.",
+              el: "Λογική πληρωμών επιχειρηματικού επιπέδου. Διαχωρισμός λογαριασμού ανά είδος με διαφορετικό τρόπο πληρωμής (Μετρητά/Κάρτα) και ανεξάρτητες αποδείξεις.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-split.jpg",
+          },
+          {
+            title: { en: "Daily Revenue & History", el: "Ιστορικό & Έσοδα" },
+            description: {
+              en: "A built-in ledger for waiters to track their daily history, table turnaround times, and total processed revenue.",
+              el: "Ενσωματωμένο ιστορικό για την παρακολούθηση του ημερήσιου τζίρου, της διάρκειας τραπεζιών και των κλειστών παραγγελιών.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-history.jpg",
+          },
+          {
+            title: {
+              en: "Cross-Device Ingredient Sync",
+              el: "Συγχρονισμός Υλικών & Αποθεμάτων",
+            },
+            description: {
+              en: "Centralized real-time database management. Toggling an ingredient's availability immediately syncs the state across all connected waiter PDAs.",
+              el: "Κεντρική διαχείριση βάσης σε πραγματικό χρόνο. Η αλλαγή διαθεσιμότητας σε ένα υλικό ενημερώνει άμεσα όλα τα ενεργά PDA των σερβιτόρων.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-materials.jpg",
+          },
+          {
+            title: {
+              en: "Live Admin-to-PDA Sync",
+              el: "Live Επικοινωνία με το Admin Panel",
+            },
+            description: {
+              en: "System-wide synchronization. If an admin hides a sold-out product from the dashboard, the PDA menus update instantly to prevent invalid orders.",
+              el: "Συγχρονισμός σε όλο το οικοσύστημα. Αν η διεύθυνση κρύψει ένα εξαντλημένο προϊόν, οι κατάλογοι στα PDA ενημερώνονται ακαριαία για αποφυγή λαθών.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/pda-sync.jpg",
+          },
+        ],
+      },
+      {
+        id: "admin-dashboard",
+        title: { en: "Admin Dashboard", el: "Πίνακας Ελέγχου Admin" },
+        features: [
+          {
+            title: { en: "Centralized Catalog", el: "Κεντρικός Κατάλογος" },
+            description: {
+              en: "The control center. Admins can view the entire digital catalog, monitor prices, and initiate quick edits directly from their smartphone.",
+              el: "Το κέντρο ελέγχου. Η διεύθυνση βλέπει τον ψηφιακό κατάλογο και κάνει γρήγορες επεξεργασίες απευθείας από το κινητό.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-list.jpg",
+          },
+          {
+            title: { en: "Product Data Entry", el: "Εισαγωγή Δεδομένων" },
+            description: {
+              en: "A clean, form-based approach to adding new items, handling everything from descriptions to precise measurement units (Pieces, Kilos).",
+              el: "Καθαρό UI για προσθήκη νέων προϊόντων, υποστηρίζοντας διαφορετικές μονάδες μέτρησης (Τεμάχια, Κιλά, Μερίδες).",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-new.jpg",
+          },
+          {
+            title: {
+              en: "AI-Powered Multilingualism",
+              el: "Τεχνητή Νοημοσύνη",
+            },
+            description: {
+              en: "To support the 8-language customer app, the admin panel utilizes AI to automatically translate and populate new product descriptions instantly.",
+              el: "Για την υποστήριξη των 8 γλωσσών του πελάτη, το σύστημα αξιοποιεί AI για να μεταφράζει αυτόματα τις περιγραφές των νέων προϊόντων.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-ai.jpg",
+          },
+          {
+            title: { en: "Live Layout Sorter", el: "Δυναμική Ταξινόμηση" },
+            description: {
+              en: "Admins maintain full control over the UI. Categories can be toggled on/off or reordered in real-time to match physical store availability.",
+              el: "Πλήρης έλεγχος του UI. Οι κατηγορίες κρύβονται ή αλλάζουν σειρά (πάνω/κάτω) σε πραγματικό χρόνο για να αντικατοπτρίζουν τη βιτρίνα του μαγαζιού.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-sort.jpg",
+          },
+          {
+            title: { en: "Integrated WarehouseOps", el: "Διαχείριση Αποθήκης" },
+            description: {
+              en: "A dedicated module to track physical packaging stock (boxes, trays) complete with location notes, entirely bypassing external inventory software.",
+              el: "Ανεξάρτητο module διαχείρισης αποθήκης για τα υλικά συσκευασίας (κουτιά, δίσκοι) με σημειώσεις τοποθεσίας, καταργώντας την ανάγκη εξωτερικού λογισμικού.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-stock.jpg",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "spectra-cinemas",
+    title: "Spectra Cinemas Ecosystem",
+    shortDescription: {
+      en: "A complete cinema booking ecosystem featuring a JavaFX desktop client and a native Kotlin mobile app.",
+      el: "Ολοκληρωμένο οικοσύστημα κρατήσεων κινηματογράφου με JavaFX desktop εφαρμογή και native Kotlin mobile app.",
+    },
+    team: ["Thomas Chasiotis"],
+    roles: [
+      { en: "Creator & Owner", el: "Δημιουργός & Ιδιοκτήτης" },
+      { en: "Full-Stack Developer", el: "Full-Stack Προγραμματιστής" },
+    ],
+    releaseDate: "2026-03",
+    platforms: ["Desktop", "Mobile"],
+    techStack: ["JavaFX", "Kotlin", "Firebase", "Room API"],
+    repositories: [
+      {
+        name: "Desktop App",
+        url: "https://github.com/TChasiotis/spectra_cinemas",
+      },
+      {
+        name: "Mobile App",
+        url: "https://github.com/TChasiotis/spectra_cinemas_android",
+      },
+    ],
+    apps: [
+      {
+        id: "spectra-desktop",
+        title: { en: "Desktop App (JavaFX)", el: "Desktop App (JavaFX)" },
+        features: [
+          {
+            title: { en: "Digital Movie Catalog", el: "Ψηφιακός Κατάλογος" },
+            description: {
+              en: "A sleek, dark-themed UI serving as the entry point. Users can browse current and upcoming movies with high-quality visual assets.",
+              el: "Σύγχρονο dark-theme UI που λειτουργεί ως το σημείο εισόδου. Οι χρήστες περιηγούνται στις τρέχουσες και προσεχείς ταινίες.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-1-catalog.png",
+          },
+          {
+            title: { en: "Cinema Branches", el: "Δίκτυο Κινηματογράφων" },
+            description: {
+              en: "A dedicated view for the physical cinema locations, showing detailed contact info and addresses across Greece.",
+              el: "Ειδική προβολή για τα φυσικά καταστήματα του δικτύου, με πληροφορίες επικοινωνίας και διευθύνσεις ανά την Ελλάδα.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-2-locations.png",
+          },
+          {
+            title: {
+              en: "Integrated Media Player",
+              el: "Ενσωματωμένος Player",
+            },
+            description: {
+              en: "Movie details page featuring an embedded video player. High-definition trailers render directly inside the JavaFX application scene.",
+              el: "Σελίδα ταινίας με ενσωματωμένο video player. Αναπαραγωγή HD trailers απευθείας μέσα στο περιβάλλον της JavaFX.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-3-movie.png",
+          },
+          {
+            title: {
+              en: "Dynamic Branch Selection",
+              el: "Δυναμική Επιλογή Τοποθεσίας",
+            },
+            description: {
+              en: "Users can switch between available cinemas on the fly. The scheduling engine instantly recalculates available screening days and times.",
+              el: "Επιλογή κινηματογράφου δυναμικά. Ο μηχανισμός προγραμματισμού ανανεώνει άμεσα τις διαθέσιμες ημέρες και ώρες προβολής.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-4-branch.png",
+          },
+          {
+            title: { en: "Time Slot Allocation", el: "Επιλογή Ώρας Προβολής" },
+            description: {
+              en: "An intuitive UI for picking the exact screening time. The system locks the state and prepares the user for seat selection.",
+              el: "Διαισθητικό UI για την επιλογή της ακριβούς ώρας. Το σύστημα κλειδώνει την επιλογή και ετοιμάζεται για την κράτηση θέσεων.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-5-time.png",
+          },
+          {
+            title: { en: "Advanced 2D Seat Grid", el: "Μηχανή 2D Θέσεων" },
+            description: {
+              en: "A robust JavaFX grid handling large data sets of seats. It visually separates available, reserved, and user-selected seats in real-time.",
+              el: "Ένα ισχυρό 2D grid που διαχειρίζεται εκατοντάδες θέσεις. Διαχωρίζει οπτικά τις ελεύθερες, τις κρατημένες (κόκκινο) και τις επιλεγμένες.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-6-2d.png",
+          },
+          {
+            title: { en: "Seat Interaction", el: "Επιλογή Θέσης" },
+            description: {
+              en: "Clicking a seat instantly updates the internal state manager, highlighting the choice and recalculating ticket costs.",
+              el: "Η επιλογή της θέσης (πράσινο) ενημερώνει ακαριαία το state της εφαρμογής και προετοιμάζει το καλάθι.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-7-seat.png",
+          },
+          {
+            title: {
+              en: "Immersive 3D Hall Projection",
+              el: "3D Εμπειρία Αίθουσας",
+            },
+            description: {
+              en: "Taking the booking experience to the next level. Users can view the seat layout in a 3D perspective relative to the theater screen.",
+              el: "Μια μοναδική εμπειρία κράτησης. Οι χρήστες βλέπουν τη διάταξη των θέσεων σε 3D προοπτική σε σχέση με τη γιγαντοθόνη.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-8-3d.png",
+          },
+          {
+            title: { en: "F&B Kiosk (Snacks)", el: "Ψηφιακό Κυλικείο - Σνακς" },
+            description: {
+              en: "A seamless transition to the kiosk menu. Users can add popcorn and nachos to their order before checkout.",
+              el: "Ομαλή μετάβαση στο μενού του κυλικείου. Προσθήκη σνακς στην παραγγελία πριν το τελικό checkout.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-9-snacks.png",
+          },
+          {
+            title: { en: "F&B Kiosk (Drinks)", el: "Ψηφιακό Κυλικείο - Ποτά" },
+            description: {
+              en: "Category-based navigation allows fast switching between snacks and beverages, enhancing the upsell flow.",
+              el: "Η πλοήγηση ανά κατηγορία επιτρέπει τη γρήγορη εναλλαγή ανάμεσα σε σνακς και αναψυκτικά.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-10-drinks.png",
+          },
+          {
+            title: { en: "Live Order Summary", el: "Δυναμική Σύνοψη" },
+            description: {
+              en: "A sliding side-cart tracks the entire order. It lists tickets and F&B items, calculating the live total cost effortlessly.",
+              el: "Ένα πλαϊνό καλάθι παρακολουθεί όλη την παραγγελία. Συγκεντρώνει εισιτήρια και τρόφιμα, υπολογίζοντας το τελικό κόστος.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-11-cart.png",
+          },
+          {
+            title: { en: "Payment Gateway Integration", el: "Φόρμα Πληρωμής" },
+            description: {
+              en: "A custom checkout form tracking cardholder data. It dynamically identifies card networks (Visa, Mastercard, Amex) based on bin prefixes.",
+              el: "Φόρμα πληρωμής που αναγνωρίζει αυτόματα τον τύπο της κάρτας (Visa, Mastercard, Amex) με βάση τα πρώτα ψηφία.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-12-pay-card.png",
+          },
+          {
+            title: {
+              en: "Real-Time Validation",
+              el: "Έλεγχος Δεδομένων (Validation)",
+            },
+            description: {
+              en: "Strict regex-based validation ensures secure data entry, instantly notifying the user of errors like expired cards or missing fields.",
+              el: "Αυστηροί έλεγχοι (Regex) διασφαλίζουν την ορθή εισαγωγή στοιχείων, με live ειδοποιήσεις για ληγμένες κάρτες ή κενά πεδία.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-13-pay-error.png",
+          },
+          {
+            title: {
+              en: "Alternative Payment Methods",
+              el: "Πληρωμή στο Ταμείο",
+            },
+            description: {
+              en: "Users can opt to pay in cash. The system registers a provisional booking, enforcing a 20-minute pre-show payment policy.",
+              el: "Δυνατότητα πληρωμής με μετρητά. Το σύστημα δεσμεύει προσωρινά τη θέση, απαιτώντας εξόφληση 20 λεπτά πριν την προβολή.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-14-pay-cash.png",
+          },
+          {
+            title: {
+              en: "Automated Ticket Generation",
+              el: "Έκδοση Ψηφιακού Εισιτηρίου",
+            },
+            description: {
+              en: "Upon success, the system renders a highly detailed digital ticket featuring a unique order ID and a scannable QR Code.",
+              el: "Με την ολοκλήρωση, παράγεται το επίσημο ψηφιακό εισιτήριο, εξοπλισμένο με μοναδικό Order ID και QR Code για έλεγχο στην είσοδο.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-15-ticket.png",
+          },
+          {
+            title: { en: "User Booking History", el: "Ιστορικό Χρήστη" },
+            description: {
+              en: "A dedicated history tab allows users to review past bookings and retrieve their active digital tickets at any time.",
+              el: "Το ιστορικό επιτρέπει στους χρήστες να βλέπουν προηγούμενες κρατήσεις τους και να ανακτούν τα ενεργά εισιτήριά τους ανά πάσα στιγμή.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/spectra-16-history.png",
           },
         ],
       },

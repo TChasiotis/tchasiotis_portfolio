@@ -84,7 +84,6 @@ export default function ProjectDetail() {
   };
 
   const project = projectsData.find((p) => p.id === id);
-
   const activeApp = project?.apps[activeAppIndex];
 
   const uniqueFeatures = useMemo(() => {
@@ -96,7 +95,6 @@ export default function ProjectDetail() {
   }, [activeApp]);
 
   if (!mounted) return null;
-
   const t = dict[lang];
 
   if (!project || !activeApp) {
@@ -231,20 +229,38 @@ export default function ProjectDetail() {
             </div>
           )}
 
-          {/* GITHUB BUTTON */}
-          {project.githubUrl && (
+          {/* REPOSITORIES BUTTONS */}
+          {(project.repositories || project.githubUrl) && (
             <div>
               <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                <GithubIcon size={16} /> Repository
+                <GithubIcon size={16} /> Repositories
               </p>
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 text-white hover:bg-zinc-800 border border-zinc-900 rounded-lg text-sm font-bold transition-colors shadow-sm"
-              >
-                <GithubIcon size={14} /> {t.githubBtn}
-              </a>
+              <div className="flex gap-3 flex-wrap">
+                {/* Αν υπάρχουν πολλαπλά repos */}
+                {project.repositories?.map((repo, index) => (
+                  <a
+                    key={index}
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 text-white hover:bg-zinc-800 border border-zinc-900 rounded-lg text-sm font-bold transition-colors shadow-sm"
+                  >
+                    <GithubIcon size={14} /> {repo.name}
+                  </a>
+                ))}
+
+                {/* Fallback αν υπάρχει μόνο το παλιό githubUrl */}
+                {!project.repositories && project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 text-white hover:bg-zinc-800 border border-zinc-900 rounded-lg text-sm font-bold transition-colors shadow-sm"
+                  >
+                    <GithubIcon size={14} /> {t.githubBtn}
+                  </a>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -283,7 +299,11 @@ export default function ProjectDetail() {
                 key={`${activeApp.id}-${index}`}
                 onViewportEnter={() => setActiveFeatureIndex(index)}
                 viewport={{ margin: "-50% 0px -50% 0px" }}
-                className={`transition-all duration-500 ${activeFeatureIndex === index ? "opacity-100 scale-100" : "opacity-30 scale-95"}`}
+                className={`transition-all duration-500 ${
+                  activeFeatureIndex === index
+                    ? "opacity-100 scale-100"
+                    : "opacity-30 scale-95"
+                }`}
               >
                 <div className="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center font-bold mb-6">
                   {index + 1}
@@ -299,46 +319,114 @@ export default function ProjectDetail() {
           </div>
 
           {/* ΔΕΞΙΑ ΣΤΗΛΗ: Sticky Media */}
-          <div className="w-full lg:w-[65%] sticky top-24 h-[80vh] bg-white rounded-3xl border border-zinc-200/60 overflow-hidden shadow-2xl relative">
-            <div className="h-10 bg-zinc-100 border-b border-zinc-200/60 flex items-center px-4 gap-2 absolute top-0 w-full z-20">
-              <div className="w-3 h-3 rounded-full bg-red-400"></div>
-              <div className="w-3 h-3 rounded-full bg-amber-400"></div>
-              <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
-            </div>
+          <div className="w-full lg:w-[65%] sticky top-24 h-[80vh] relative flex items-center justify-center">
+            {uniqueFeatures.map((uniqueFeature) => {
+              const isActive =
+                activeFeature.mediaUrl === uniqueFeature.mediaUrl;
 
-            <div className="absolute top-10 bottom-0 left-0 right-0 bg-zinc-50 z-10">
-              {uniqueFeatures.map((uniqueFeature) => {
-                const isActive =
-                  activeFeature.mediaUrl === uniqueFeature.mediaUrl;
-
-                return (
-                  <motion.div
-                    key={uniqueFeature.mediaUrl}
-                    initial={false}
-                    animate={{
-                      opacity: isActive ? 1 : 0,
-                      scale: isActive ? 1 : 0.98,
-                    }}
-                    transition={{ duration: 0.4 }}
-                    className={`absolute inset-0 w-full h-full ${isActive ? "pointer-events-auto z-10" : "pointer-events-none z-0"}`}
-                  >
-                    {uniqueFeature.type === "iframe" ? (
+              return (
+                <motion.div
+                  key={uniqueFeature.mediaUrl}
+                  initial={false}
+                  animate={{
+                    opacity: isActive ? 1 : 0,
+                    scale: isActive ? 1 : 0.95,
+                  }}
+                  transition={{ duration: 0.4 }}
+                  className={`absolute inset-0 w-full h-full flex items-center justify-center p-4 md:p-8 ${isActive ? "pointer-events-auto z-10" : "pointer-events-none z-0"}`}
+                >
+                  {/* ΑΝ ΕΙΝΑΙ IFRAME (MAC WINDOW ΓΙΑ WEB) */}
+                  {uniqueFeature.type === "iframe" && (
+                    <div className="w-full h-full bg-white rounded-3xl border border-zinc-200/60 shadow-2xl overflow-hidden flex flex-col">
+                      <div className="h-10 bg-zinc-100 border-b border-zinc-200/60 flex items-center px-4 gap-2 shrink-0">
+                        <div className="w-3 h-3 rounded-full bg-red-400"></div>
+                        <div className="w-3 h-3 rounded-full bg-amber-400"></div>
+                        <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
+                      </div>
                       <iframe
                         src={uniqueFeature.mediaUrl}
                         className="w-full h-full border-none bg-white"
                         title={uniqueFeature.title.en}
                       />
-                    ) : (
-                      <img
-                        src={uniqueFeature.mediaUrl}
-                        alt={uniqueFeature.title.en}
-                        className="w-full h-full object-cover"
-                      />
-                    )}
-                  </motion.div>
-                );
-              })}
-            </div>
+                    </div>
+                  )}
+
+                  {/* ΑΝ ΕΙΝΑΙ DESKTOP ΕΦΑΡΜΟΓΗ (MONITOR) */}
+                  {uniqueFeature.type === "monitor" && (
+                    <div className="relative flex flex-col items-center justify-center max-w-[850px] shrink-0">
+                      {/* Οθόνη Monitor - Το Bezel έχει καμπύλες, η οθόνη είναι τετράγωνη */}
+                      <div className="relative bg-zinc-900 rounded-[1.2rem] p-[12px] pb-[16px] shadow-2xl flex items-center justify-center z-10 w-fit h-fit max-w-full">
+                        {/* Ενδεικτικό λαμπάκι λειτουργίας (κάτω δεξιά στο bezel) */}
+                        <div className="absolute bottom-2 right-4 w-1.5 h-1.5 bg-blue-500 rounded-full shadow-[0_0_5px_rgba(59,130,246,0.8)] z-20"></div>
+
+                        {/* Εσωτερικό πάνελ με ΑΥΣΤΗΡΑ ΓΩΝΙΕΣ - Αγκαλιάζει την εικόνα */}
+                        <div className="relative bg-black flex items-center justify-center w-fit h-fit rounded-none overflow-hidden">
+                          <img
+                            src={uniqueFeature.mediaUrl}
+                            alt={uniqueFeature.title.en}
+                            className="block w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-none"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Λαιμός Βάσης */}
+                      <div className="w-16 h-8 bg-gradient-to-b from-zinc-800 to-zinc-700 shadow-inner z-0 -mt-1"></div>
+                      {/* Βάση (Πόδι) */}
+                      <div className="w-48 h-3 bg-zinc-400 rounded-t-xl shadow-[0_4px_10px_rgba(0,0,0,0.2)] border-b border-zinc-500 z-0"></div>
+                    </div>
+                  )}
+
+                  {/* ΑΝ ΕΙΝΑΙ ΚΑΘΕΤΟ ΚΙΝΗΤΟ (ANDROID PORTRAIT) */}
+                  {uniqueFeature.type === "mobile-portrait" && (
+                    <div className="relative rounded-[2.5rem] border-[8px] border-black shadow-2xl bg-black w-fit h-fit flex shrink-0">
+                      {/* Πλαϊνά Κουμπιά Android: Ένταση (Πάνω) & Power (Κάτω) */}
+                      <div className="absolute -right-[11px] top-24 w-1 h-20 bg-zinc-800 rounded-r-md"></div>
+                      <div className="absolute -right-[11px] top-48 w-1 h-12 bg-zinc-800 rounded-r-md"></div>
+
+                      {/* Οθόνη - Αγκαλιάζει ακριβώς το image */}
+                      <div className="relative bg-zinc-100 rounded-[2rem] overflow-hidden flex items-center justify-center w-fit h-fit">
+                        {/* Android Punch-hole Camera (Μικρή Τελεία) */}
+                        <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-black rounded-full z-20 shadow-[inset_0_-1px_2px_rgba(255,255,255,0.1)]"></div>
+                        <img
+                          src={uniqueFeature.mediaUrl}
+                          alt={uniqueFeature.title.en}
+                          className="block w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-[2rem]"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ΑΝ ΕΙΝΑΙ ΟΡΙΖΟΝΤΙΟ ΚΙΝΗΤΟ (ANDROID LANDSCAPE) */}
+                  {uniqueFeature.type === "mobile-landscape" && (
+                    <div className="relative rounded-[2.5rem] border-[8px] border-black shadow-2xl bg-black w-fit h-fit flex shrink-0">
+                      {/* Πάνω Κουμπιά: Ένταση (Αριστερά) & Power (Δεξιά) */}
+                      <div className="absolute -top-[11px] left-24 w-20 h-1 bg-zinc-800 rounded-t-md"></div>
+                      <div className="absolute -top-[11px] left-48 w-12 h-1 bg-zinc-800 rounded-t-md"></div>
+
+                      {/* Οθόνη - Αγκαλιάζει ακριβώς το image */}
+                      <div className="relative bg-zinc-100 rounded-[2rem] overflow-hidden flex items-center justify-center w-fit h-fit">
+                        {/* Android Punch-hole Camera (Αριστερά στο κέντρο) */}
+                        <div className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-black rounded-full z-20 shadow-[inset_0_-1px_2px_rgba(255,255,255,0.1)]"></div>
+                        <img
+                          src={uniqueFeature.mediaUrl}
+                          alt={uniqueFeature.title.en}
+                          className="block w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-[2rem]"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ΑΠΛΗ ΕΙΚΟΝΑ */}
+                  {uniqueFeature.type === "image" && (
+                    <img
+                      src={uniqueFeature.mediaUrl}
+                      alt={uniqueFeature.title.en}
+                      className="w-full h-full object-cover rounded-3xl shadow-xl border border-zinc-200/60"
+                    />
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>
