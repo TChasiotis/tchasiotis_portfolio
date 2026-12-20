@@ -524,22 +524,16 @@ export const projectsData: Ecosystem[] = [
             mediaUrl: "/images/spectra-8-3d.png",
           },
           {
-            title: { en: "F&B Kiosk (Snacks)", el: "Ψηφιακό Κυλικείο - Σνακς" },
+            title: {
+              en: "F&B Kiosk (Snacks & Drinks)",
+              el: "Ψηφιακό Κυλικείο - Φαγητά & Ποτά",
+            },
             description: {
-              en: "A seamless transition to the kiosk menu. Users can add popcorn and nachos to their order before checkout.",
-              el: "Ομαλή μετάβαση στο μενού του κυλικείου. Προσθήκη σνακς στην παραγγελία πριν το τελικό checkout.",
+              en: "A seamless transition to the kiosk menu. Category-based navigation allows fast switching between snacks and beverages, enhancing the upsell flow.",
+              el: "Ομαλή μετάβαση στο μενού του κυλικείου. Η πλοήγηση ανά κατηγορία επιτρέπει τη γρήγορη εναλλαγή ανάμεσα σε σνακς και αναψυκτικά.",
             },
             type: "monitor",
-            mediaUrl: "/images/spectra-9-snacks.png",
-          },
-          {
-            title: { en: "F&B Kiosk (Drinks)", el: "Ψηφιακό Κυλικείο - Ποτά" },
-            description: {
-              en: "Category-based navigation allows fast switching between snacks and beverages, enhancing the upsell flow.",
-              el: "Η πλοήγηση ανά κατηγορία επιτρέπει τη γρήγορη εναλλαγή ανάμεσα σε σνακς και αναψυκτικά.",
-            },
-            type: "monitor",
-            mediaUrl: "/images/spectra-10-drinks.png",
+            mediaUrl: "/images/spectra-9-kiosk.png",
           },
           {
             title: { en: "Live Order Summary", el: "Δυναμική Σύνοψη" },
@@ -548,7 +542,7 @@ export const projectsData: Ecosystem[] = [
               el: "Ένα πλαϊνό καλάθι παρακολουθεί όλη την παραγγελία. Συγκεντρώνει εισιτήρια και τρόφιμα, υπολογίζοντας το τελικό κόστος.",
             },
             type: "monitor",
-            mediaUrl: "/images/spectra-11-cart.png",
+            mediaUrl: "/images/spectra-10-cart.png",
           },
           {
             title: { en: "Payment Gateway Integration", el: "Φόρμα Πληρωμής" },
@@ -557,7 +551,7 @@ export const projectsData: Ecosystem[] = [
               el: "Φόρμα πληρωμής που αναγνωρίζει αυτόματα τον τύπο της κάρτας (Visa, Mastercard, Amex) με βάση τα πρώτα ψηφία.",
             },
             type: "monitor",
-            mediaUrl: "/images/spectra-12-pay-card.png",
+            mediaUrl: "/images/spectra-11-pay-card.png",
           },
           {
             title: {
@@ -569,7 +563,7 @@ export const projectsData: Ecosystem[] = [
               el: "Αυστηροί έλεγχοι (Regex) διασφαλίζουν την ορθή εισαγωγή στοιχείων, με live ειδοποιήσεις για ληγμένες κάρτες ή κενά πεδία.",
             },
             type: "monitor",
-            mediaUrl: "/images/spectra-13-pay-error.png",
+            mediaUrl: "/images/spectra-12-pay-error.png",
           },
           {
             title: {
@@ -581,7 +575,7 @@ export const projectsData: Ecosystem[] = [
               el: "Δυνατότητα πληρωμής με μετρητά. Το σύστημα δεσμεύει προσωρινά τη θέση, απαιτώντας εξόφληση 20 λεπτά πριν την προβολή.",
             },
             type: "monitor",
-            mediaUrl: "/images/spectra-14-pay-cash.png",
+            mediaUrl: "/images/spectra-13-pay-cash.png",
           },
           {
             title: {
@@ -593,7 +587,7 @@ export const projectsData: Ecosystem[] = [
               el: "Με την ολοκλήρωση, παράγεται το επίσημο ψηφιακό εισιτήριο, εξοπλισμένο με μοναδικό Order ID και QR Code για έλεγχο στην είσοδο.",
             },
             type: "monitor",
-            mediaUrl: "/images/spectra-15-ticket.png",
+            mediaUrl: "/images/spectra-14-ticket.png",
           },
           {
             title: { en: "User Booking History", el: "Ιστορικό Χρήστη" },
@@ -602,7 +596,7 @@ export const projectsData: Ecosystem[] = [
               el: "Το ιστορικό επιτρέπει στους χρήστες να βλέπουν προηγούμενες κρατήσεις τους και να ανακτούν τα ενεργά εισιτήριά τους ανά πάσα στιγμή.",
             },
             type: "monitor",
-            mediaUrl: "/images/spectra-16-history.png",
+            mediaUrl: "/images/spectra-15-history.png",
           },
         ],
       },
