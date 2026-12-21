@@ -659,7 +659,7 @@ export const projectsData: Ecosystem[] = [
               el: "Άμεση εναλλαγή ανάμεσα στο πόστερ και στον ενσωματωμένο video player με custom χειριστήρια αναπαραγωγής και ήχου.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-5-trailer.png",
+            mediaUrl: "/images/spectra-mob-5-trailer.jpg",
           },
           {
             title: {
@@ -713,7 +713,7 @@ export const projectsData: Ecosystem[] = [
               el: "Διαχείριση στοιχείων λογαριασμού και αποθήκευση προτιμώμενης κάρτας πληρωμής για ταχύτερο checkout.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-10-profile.png",
+            mediaUrl: "/images/spectra-mob-10-profile.jpg",
           },
           {
             title: {
