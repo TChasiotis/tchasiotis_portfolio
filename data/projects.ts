@@ -600,6 +600,249 @@ export const projectsData: Ecosystem[] = [
           },
         ],
       },
+      {
+        id: "spectra-mobile",
+        title: { en: "Mobile App (Kotlin)", el: "Mobile App (Kotlin)" },
+        features: [
+          {
+            title: {
+              en: "Native Movie Catalog",
+              el: "Native Κατάλογος Ταινιών",
+            },
+            description: {
+              en: "A dark-themed native Android interface built in Kotlin, offering smooth browsing through currently screening movies.",
+              el: "Dark-theme native Android περιβάλλον σε Kotlin για γρήγορη περιήγηση στις ταινίες που προβάλλονται.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-1-catalog.webp",
+          },
+          {
+            title: {
+              en: "Adaptive Landscape UI",
+              el: "Προσαρμοστικό Landscape UI",
+            },
+            description: {
+              en: "Full orientation support with custom XML/layout configurations that seamlessly expand into a 3-column grid in landscape mode.",
+              el: "Πλήρης υποστήριξη οριζόντιου προσανατολισμού με δυναμική αναδιάταξη σε 3 στήλες για μέγιστη αξιοποίηση της οθόνης.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/spectra-mob-2-catalog-land.webp",
+          },
+          {
+            title: { en: "Upcoming Releases", el: "Προσεχείς Πρεμιέρες" },
+            description: {
+              en: "Dedicated Coming Soon section displaying upcoming titles alongside their official release dates.",
+              el: "Ειδική ενότητα «Προσεχώς» με όλες τις επερχόμενες ταινίες και τις ημερομηνίες πρεμιέρας τους.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-3-coming-soon.webp",
+          },
+          {
+            title: {
+              en: "Movie Details & Showtimes",
+              el: "Πληροφορίες & Προβολές",
+            },
+            description: {
+              en: "Comprehensive movie view featuring synopsis, age rating, runtime, branch selector, and daily screening hours.",
+              el: "Αναλυτική προβολή ταινίας με σύνοψη, καταλληλότητα, διάρκεια, επιλογή κινηματογράφου και ώρες προβολών.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-4-details.webp",
+          },
+          {
+            title: {
+              en: "In-App Trailer Player",
+              el: "Ενσωματωμένος Trailer Player",
+            },
+            description: {
+              en: "Switch seamlessly between the movie poster and an embedded video player with custom playback, volume, and fullscreen controls.",
+              el: "Άμεση εναλλαγή ανάμεσα στο πόστερ και στον ενσωματωμένο video player με custom χειριστήρια αναπαραγωγής και ήχου.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-5-trailer.webp",
+          },
+          {
+            title: {
+              en: "Split-Screen Landscape Booking",
+              el: "Split-Screen Κράτηση (Landscape)",
+            },
+            description: {
+              en: "In landscape mode, the trailer stays docked on the left while users pick their cinema branch and screening time on the right.",
+              el: "Σε οριζόντια προβολή, το trailer παραμένει αριστερά ενώ ο χρήστης επιλέγει κινηματογράφο και ώρα στα δεξιά.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/spectra-mob-6-booking-land.webp",
+          },
+          {
+            title: {
+              en: "Flexible Auth & Guest Flow",
+              el: "Σύνδεση Μέλους ή Επισκέπτη",
+            },
+            description: {
+              en: "Before locking seats, users can sign in, create a new account, or proceed frictionlessly via Guest Checkout.",
+              el: "Πριν την επιλογή θέσεων, ο χρήστης μπορεί να συνδεθεί, να εγγραφεί ή να συνεχίσει άμεσα ως επισκέπτης.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-7-auth-gate.webp",
+          },
+          {
+            title: { en: "Account Registration", el: "Δημιουργία Λογαριασμού" },
+            description: {
+              en: "Firebase Authentication sign-up form with date-of-birth selection and real-time password confirmation checks.",
+              el: "Φόρμα εγγραφής με Firebase Authentication, επιλογή ημερομηνίας γέννησης και έλεγχο επιβεβαίωσης κωδικού.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-8-register.webp",
+          },
+          {
+            title: { en: "Email Verification", el: "Επαλήθευση Email" },
+            description: {
+              en: "Built-in account verification workflow ensuring valid user emails with one-tap resend and status check.",
+              el: "Ολοκληρωμένη ροή επιβεβαίωσης email με δυνατότητα επαναποστολής συνδέσμου και άμεσο έλεγχο κατάστασης.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-9-verify.webp",
+          },
+          {
+            title: {
+              en: "User Profile & Saved Cards",
+              el: "Προφίλ & Αποθηκευμένες Κάρτες",
+            },
+            description: {
+              en: "Members can manage their account details, delete their account, and securely store a preferred payment card.",
+              el: "Διαχείριση στοιχείων λογαριασμού και αποθήκευση προτιμώμενης κάρτας πληρωμής για ταχύτερο checkout.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-10-profile.webp",
+          },
+          {
+            title: {
+              en: "Interactive 2D Seat Grid",
+              el: "Διαδραστικός Χάρτης Θέσεων",
+            },
+            description: {
+              en: "Landscape-optimized seating chart displaying real-time availability, reserved seats, and active user selections.",
+              el: "Οριζόντιος χάρτης αίθουσας που απεικονίζει σε πραγματικό χρόνο τις διαθέσιμες, κρατημένες και επιλεγμένες θέσεις.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/spectra-mob-11-seats-2d.webp",
+          },
+          {
+            title: { en: "3D Hall Perspective View", el: "3D Θέαση Αίθουσας" },
+            description: {
+              en: "Users can preview the exact viewing angle toward the screen from their chosen seat before confirming.",
+              el: "Προεπισκόπηση της αίθουσας σε 3D προοπτική, ώστε ο χρήστης να βλέπει την οπτική γωνία προς την οθόνη.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/spectra-mob-12-seats-3d.webp",
+          },
+          {
+            title: {
+              en: "Mobile Kiosk & Collapsible Cart",
+              el: "Κυλικείο & Πτυσσόμενο Καλάθι",
+            },
+            description: {
+              en: "Add snacks and drinks directly to the booking with a persistent bottom cart bar showing the live total.",
+              el: "Προσθήκη σνακ και αναψυκτικών στην κράτηση με μόνιμη κάτω μπάρα που ενημερώνει ζωντανά το σύνολο.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-13-kiosk-port.webp",
+          },
+          {
+            title: {
+              en: "Landscape Split-Screen Kiosk",
+              el: "Κυλικείο Split-Screen (Landscape)",
+            },
+            description: {
+              en: "In landscape orientation, the kiosk menu and itemized cart sit side-by-side for effortless order review.",
+              el: "Σε οριζόντια λειτουργία, το μενού του κυλικείου και το αναλυτικό καλάθι εμφανίζονται δίπλα-δίπλα.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/spectra-mob-14-kiosk-land.webp",
+          },
+          {
+            title: {
+              en: "One-Tap Saved Card Checkout",
+              el: "Πληρωμή με Αποθηκευμένη Κάρτα",
+            },
+            description: {
+              en: "Logged-in users can complete payment instantly using their masked preferred card, a new card, or pay at the box office.",
+              el: "Άμεση πληρωμή με την αποθηκευμένη κάρτα του μέλους (masked), νέα κάρτα ή εξόφληση στο ταμείο.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-15-pay-saved.webp",
+          },
+          {
+            title: {
+              en: "Real-Time Card Validation",
+              el: "Έλεγχος Κάρτας σε Πραγματικό Χρόνο",
+            },
+            description: {
+              en: "Automatic card network detection (Visa, Mastercard, Amex) paired with strict digit-length and expiration checks.",
+              el: "Αυτόματη αναγνώριση τύπου κάρτας (Visa, Mastercard, Amex) με αυστηρό έλεγχο ψηφίων και ημερομηνίας λήξης.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-16-pay-error.webp",
+          },
+          {
+            title: { en: "Digital QR Ticket", el: "Ψηφιακό Εισιτήριο QR" },
+            description: {
+              en: "Instant generation of a scannable QR ticket featuring the movie artwork, hall, seat numbers, and unique Order ID.",
+              el: "Άμεση έκδοση ψηφιακού εισιτηρίου με banner ταινίας, αίθουσα, θέσεις, μοναδικό Order ID και QR Code.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-17-ticket-port.webp",
+          },
+          {
+            title: {
+              en: "Boarding-Pass Landscape Ticket",
+              el: "Οριζόντιο Εισιτήριο (Landscape)",
+            },
+            description: {
+              en: "Rotating the device transforms the ticket into a horizontal boarding-pass layout for effortless scanning at the gate.",
+              el: "Περιστρέφοντας το κινητό, το εισιτήριο παίρνει μορφή οριζόντιου boarding pass για εύκολο σκανάρισμα.",
+            },
+            type: "mobile-landscape",
+            mediaUrl: "/images/spectra-mob-18-ticket-land.webp",
+          },
+          {
+            title: {
+              en: "Cloud-Synced Booking History",
+              el: "Ιστορικό Κρατήσεων (Cloud)",
+            },
+            description: {
+              en: "All completed bookings are persisted in Firestore so users can revisit past orders and reopen their QR tickets anytime.",
+              el: "Όλες οι κρατήσεις αποθηκεύονται στο Firestore, επιτρέποντας ανάκτηση των ενεργών εισιτηρίων ανά πάσα στιγμή.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-19-history.webp",
+          },
+          {
+            title: {
+              en: "Theater Halls & Specs",
+              el: "Αίθουσες & Τεχνικά Χαρακτηριστικά",
+            },
+            description: {
+              en: "Informative overview of Spectra IMAX, Standard, and IMAX 3D halls detailing seating capacity, audio, and projection tech.",
+              el: "Αναλυτική παρουσίαση των αιθουσών (IMAX, Standard, IMAX 3D) με χωρητικότητα, ήχο Dolby Atmos και προβολή 8K.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-20-halls.webp",
+          },
+          {
+            title: {
+              en: "Room DB & Firestore Admin Panel",
+              el: "Διαχείριση Room DB & Firestore",
+            },
+            description: {
+              en: "Built-in database management utility supporting full local Room CRUD operations alongside live SQL and Firestore query execution.",
+              el: "Ενσωματωμένο εργαλείο διαχείρισης βάσης με πλήρεις ενέργειες CRUD στη Room και εκτέλεση ερωτημάτων σε Room & Firestore.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/spectra-mob-21-db-admin.webp",
+          },
+        ],
+      },
     ],
   },
 ];
