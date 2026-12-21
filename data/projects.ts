@@ -614,7 +614,7 @@ export const projectsData: Ecosystem[] = [
               el: "Dark-theme native Android περιβάλλον σε Kotlin για γρήγορη περιήγηση στις ταινίες που προβάλλονται.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-1-catalog.webp",
+            mediaUrl: "/images/spectra-mob-1-catalog",
           },
           {
             title: {
@@ -626,7 +626,7 @@ export const projectsData: Ecosystem[] = [
               el: "Πλήρης υποστήριξη οριζόντιου προσανατολισμού με δυναμική αναδιάταξη σε 3 στήλες για μέγιστη αξιοποίηση της οθόνης.",
             },
             type: "mobile-landscape",
-            mediaUrl: "/images/spectra-mob-2-catalog-land.webp",
+            mediaUrl: "/images/spectra-mob-2-catalog-land",
           },
           {
             title: { en: "Upcoming Releases", el: "Προσεχείς Πρεμιέρες" },
@@ -635,7 +635,7 @@ export const projectsData: Ecosystem[] = [
               el: "Ειδική ενότητα «Προσεχώς» με όλες τις επερχόμενες ταινίες και τις ημερομηνίες πρεμιέρας τους.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-3-coming-soon.webp",
+            mediaUrl: "/images/spectra-mob-3-coming-soon",
           },
           {
             title: {
@@ -647,7 +647,7 @@ export const projectsData: Ecosystem[] = [
               el: "Αναλυτική προβολή ταινίας με σύνοψη, καταλληλότητα, διάρκεια, επιλογή κινηματογράφου και ώρες προβολών.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-4-details.webp",
+            mediaUrl: "/images/spectra-mob-4-details",
           },
           {
             title: {
@@ -659,7 +659,7 @@ export const projectsData: Ecosystem[] = [
               el: "Άμεση εναλλαγή ανάμεσα στο πόστερ και στον ενσωματωμένο video player με custom χειριστήρια αναπαραγωγής και ήχου.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-5-trailer.webp",
+            mediaUrl: "/images/spectra-mob-5-trailer",
           },
           {
             title: {
@@ -671,7 +671,7 @@ export const projectsData: Ecosystem[] = [
               el: "Σε οριζόντια προβολή, το trailer παραμένει αριστερά ενώ ο χρήστης επιλέγει κινηματογράφο και ώρα στα δεξιά.",
             },
             type: "mobile-landscape",
-            mediaUrl: "/images/spectra-mob-6-booking-land.webp",
+            mediaUrl: "/images/spectra-mob-6-booking-land",
           },
           {
             title: {
@@ -683,7 +683,7 @@ export const projectsData: Ecosystem[] = [
               el: "Πριν την επιλογή θέσεων, ο χρήστης μπορεί να συνδεθεί, να εγγραφεί ή να συνεχίσει άμεσα ως επισκέπτης.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-7-auth-gate.webp",
+            mediaUrl: "/images/spectra-mob-7-auth-gate",
           },
           {
             title: { en: "Account Registration", el: "Δημιουργία Λογαριασμού" },
@@ -692,7 +692,7 @@ export const projectsData: Ecosystem[] = [
               el: "Φόρμα εγγραφής με Firebase Authentication, επιλογή ημερομηνίας γέννησης και έλεγχο επιβεβαίωσης κωδικού.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-8-register.webp",
+            mediaUrl: "/images/spectra-mob-8-register",
           },
           {
             title: { en: "Email Verification", el: "Επαλήθευση Email" },
@@ -701,7 +701,7 @@ export const projectsData: Ecosystem[] = [
               el: "Ολοκληρωμένη ροή επιβεβαίωσης email με δυνατότητα επαναποστολής συνδέσμου και άμεσο έλεγχο κατάστασης.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-9-verify.webp",
+            mediaUrl: "/images/spectra-mob-9-verify",
           },
           {
             title: {
@@ -713,7 +713,7 @@ export const projectsData: Ecosystem[] = [
               el: "Διαχείριση στοιχείων λογαριασμού και αποθήκευση προτιμώμενης κάρτας πληρωμής για ταχύτερο checkout.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-10-profile.webp",
+            mediaUrl: "/images/spectra-mob-10-profile",
           },
           {
             title: {
@@ -725,7 +725,7 @@ export const projectsData: Ecosystem[] = [
               el: "Οριζόντιος χάρτης αίθουσας που απεικονίζει σε πραγματικό χρόνο τις διαθέσιμες, κρατημένες και επιλεγμένες θέσεις.",
             },
             type: "mobile-landscape",
-            mediaUrl: "/images/spectra-mob-11-seats-2d.webp",
+            mediaUrl: "/images/spectra-mob-11-seats-2d",
           },
           {
             title: { en: "3D Hall Perspective View", el: "3D Θέαση Αίθουσας" },
@@ -734,7 +734,7 @@ export const projectsData: Ecosystem[] = [
               el: "Προεπισκόπηση της αίθουσας σε 3D προοπτική, ώστε ο χρήστης να βλέπει την οπτική γωνία προς την οθόνη.",
             },
             type: "mobile-landscape",
-            mediaUrl: "/images/spectra-mob-12-seats-3d.webp",
+            mediaUrl: "/images/spectra-mob-12-seats-3d",
           },
           {
             title: {
@@ -746,7 +746,7 @@ export const projectsData: Ecosystem[] = [
               el: "Προσθήκη σνακ και αναψυκτικών στην κράτηση με μόνιμη κάτω μπάρα που ενημερώνει ζωντανά το σύνολο.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-13-kiosk-port.webp",
+            mediaUrl: "/images/spectra-mob-13-kiosk-port",
           },
           {
             title: {
@@ -758,7 +758,7 @@ export const projectsData: Ecosystem[] = [
               el: "Σε οριζόντια λειτουργία, το μενού του κυλικείου και το αναλυτικό καλάθι εμφανίζονται δίπλα-δίπλα.",
             },
             type: "mobile-landscape",
-            mediaUrl: "/images/spectra-mob-14-kiosk-land.webp",
+            mediaUrl: "/images/spectra-mob-14-kiosk-land",
           },
           {
             title: {
@@ -770,7 +770,7 @@ export const projectsData: Ecosystem[] = [
               el: "Άμεση πληρωμή με την αποθηκευμένη κάρτα του μέλους (masked), νέα κάρτα ή εξόφληση στο ταμείο.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-15-pay-saved.webp",
+            mediaUrl: "/images/spectra-mob-15-pay-saved",
           },
           {
             title: {
@@ -782,7 +782,7 @@ export const projectsData: Ecosystem[] = [
               el: "Αυτόματη αναγνώριση τύπου κάρτας (Visa, Mastercard, Amex) με αυστηρό έλεγχο ψηφίων και ημερομηνίας λήξης.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-16-pay-error.webp",
+            mediaUrl: "/images/spectra-mob-16-pay-error",
           },
           {
             title: { en: "Digital QR Ticket", el: "Ψηφιακό Εισιτήριο QR" },
@@ -791,7 +791,7 @@ export const projectsData: Ecosystem[] = [
               el: "Άμεση έκδοση ψηφιακού εισιτηρίου με banner ταινίας, αίθουσα, θέσεις, μοναδικό Order ID και QR Code.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-17-ticket-port.webp",
+            mediaUrl: "/images/spectra-mob-17-ticket-port",
           },
           {
             title: {
@@ -803,7 +803,7 @@ export const projectsData: Ecosystem[] = [
               el: "Περιστρέφοντας το κινητό, το εισιτήριο παίρνει μορφή οριζόντιου boarding pass για εύκολο σκανάρισμα.",
             },
             type: "mobile-landscape",
-            mediaUrl: "/images/spectra-mob-18-ticket-land.webp",
+            mediaUrl: "/images/spectra-mob-18-ticket-land",
           },
           {
             title: {
@@ -815,7 +815,7 @@ export const projectsData: Ecosystem[] = [
               el: "Όλες οι κρατήσεις αποθηκεύονται στο Firestore, επιτρέποντας ανάκτηση των ενεργών εισιτηρίων ανά πάσα στιγμή.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-19-history.webp",
+            mediaUrl: "/images/spectra-mob-19-history",
           },
           {
             title: {
@@ -827,7 +827,7 @@ export const projectsData: Ecosystem[] = [
               el: "Αναλυτική παρουσίαση των αιθουσών (IMAX, Standard, IMAX 3D) με χωρητικότητα, ήχο Dolby Atmos και προβολή 8K.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-20-halls.webp",
+            mediaUrl: "/images/spectra-mob-20-halls",
           },
           {
             title: {
@@ -839,7 +839,7 @@ export const projectsData: Ecosystem[] = [
               el: "Ενσωματωμένο εργαλείο διαχείρισης βάσης με πλήρεις ενέργειες CRUD στη Room και εκτέλεση ερωτημάτων σε Room & Firestore.",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/spectra-mob-21-db-admin.webp",
+            mediaUrl: "/images/spectra-mob-21-db-admin",
           },
         ],
       },
