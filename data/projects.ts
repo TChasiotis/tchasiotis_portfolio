@@ -845,4 +845,331 @@ export const projectsData: Ecosystem[] = [
       },
     ],
   },
+  {
+    id: "omnirig",
+    title: "OmniRig",
+    shortDescription: {
+      en: "A PC hardware e-commerce platform and real-time compatibility PC builder built in JavaFX, Hibernate, and Oracle Database.",
+      el: "Πλατφόρμα e-shop εξαρτημάτων PC και PC Builder με έλεγχο συμβατότητας σε πραγματικό χρόνο, σε JavaFX, Hibernate και Oracle Database.",
+    },
+    team: ["Thomas Chasiotis", "John Pelitis"], // πρόσθεσε και τον συμφοιτητή σου αν θέλεις
+    roles: [
+      { en: "FrontEnd Developer", el: "Προγραμματιστής FrontEnd" },
+      { en: "Graphic Designer", el: "Σχεδιαστής Γραφικών" },
+    ],
+    releaseDate: "2026-12",
+    platforms: ["Desktop"],
+    techStack: ["Java", "JavaFX", "Hibernate", "Oracle DB", "SQL", "JSON"],
+    repositories: [
+      {
+        name: "Desktop App",
+        url: "https://github.com/TChasiotis/omnirig",
+      },
+    ],
+    apps: [
+      {
+        id: "omnirig-desktop",
+        title: { en: "Desktop App (JavaFX)", el: "Desktop App (JavaFX)" },
+        features: [
+          {
+            title: {
+              en: "Hardware Product Catalog",
+              el: "Κατάλογος Εξαρτημάτων",
+            },
+            description: {
+              en: "Clean category-based browsing across CPUs, motherboards, RAM, GPUs, coolers, SSDs, cases, and PSUs with live stock indicators.",
+              el: "Κατηγοριοποιημένη περιήγηση σε επεξεργαστές, μητρικές, RAM, κάρτες γραφικών, ψύξη, SSD, κουτιά και τροφοδοτικά με ζωντανή διαθεσιμότητα.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-1-catalog.png",
+          },
+          {
+            title: {
+              en: "Multi-Criteria Spec Filtering",
+              el: "Σύνθετα Φίλτρα Χαρακτηριστικών",
+            },
+            description: {
+              en: "Dynamic category-specific filters (socket, core count, L3 cache, price range, availability) paired with multi-option sorting.",
+              el: "Δυναμικά φίλτρα ανά κατηγορία (socket, πυρήνες, L3 cache, εύρος τιμής, διαθεσιμότητα) σε συνδυασμό με επιλογές ταξινόμησης.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-2-filters.png",
+          },
+          {
+            title: {
+              en: "Instant Component Search",
+              el: "Άμεση Αναζήτηση Εξαρτημάτων",
+            },
+            description: {
+              en: "Fast keyword search across the entire hardware inventory with quick add-to-cart actions.",
+              el: "Γρήγορη αναζήτηση με λέξεις-κλειδιά σε όλο το απόθεμα του καταστήματος και άμεση προσθήκη στο καλάθι.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-3-search.png",
+          },
+          {
+            title: {
+              en: "Real-Time PC Builder",
+              el: "PC Builder Πραγματικού Χρόνου",
+            },
+            description: {
+              en: "Interactive system configurator tracking total cost and estimated wattage while enforcing hardware compatibility at every step.",
+              el: "Διαδραστικός διαμορφωτής συστήματος που υπολογίζει συνολικό κόστος και κατανάλωση Watt, διασφαλίζοντας συμβατότητα σε κάθε βήμα.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-4-builder-empty.png",
+          },
+          {
+            title: {
+              en: "Compatible Part Selection",
+              el: "Επιλογή Συμβατών Εξαρτημάτων",
+            },
+            description: {
+              en: "Dedicated selection dialog displaying technical specs (socket, cores/threads, TDP) and price sorting for compatible components.",
+              el: "Παράθυρο επιλογής με αναλυτικά τεχνικά χαρακτηριστικά (socket, πυρήνες/νήματα, TDP) και ταξινόμηση τιμής.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-5-builder-select.png",
+          },
+          {
+            title: {
+              en: "Dynamic Compatibility Narrowing",
+              el: "Δυναμικό Φιλτράρισμα Συμβατότητας",
+            },
+            description: {
+              en: "Selecting a CPU automatically filters downstream options (e.g., matching AM4 motherboards and DDR4 RAM) and updates power draw.",
+              el: "Η επιλογή επεξεργαστή φιλτράρει αυτόματα τις συμβατές μητρικές και μνήμες RAM, ενημερώνοντας παράλληλα τα εκτιμώμενα Watt.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-6-builder-filtered.png",
+          },
+          {
+            title: {
+              en: "Budget-Based Auto-Build",
+              el: "Αυτόματη Σύνθεση βάσει Budget",
+            },
+            description: {
+              en: "Users enter a target budget in euros and the configurator automatically generates balanced, 100% compatible builds.",
+              el: "Ο χρήστης εισάγει το συνολικό budget σε ευρώ και το σύστημα παράγει αυτόματα συμβατές συνθέσεις υπολογιστή.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-7-autobuild-budget.png",
+          },
+          {
+            title: {
+              en: "Ranked Build Proposals",
+              el: "3 Προτάσεις Βελτιστοποίησης",
+            },
+            description: {
+              en: "Generates three tailored options (Balanced All-Round, Max Gaming FPS, Best Value) complete with Performance and Balance scores.",
+              el: "Παρουσιάζει τρεις εξειδικευμένες προτάσεις (Balanced All-Round, Max Gaming FPS, Best Value) με βαθμολογίες απόδοσης και ισορροπίας.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-8-autobuild-proposals.png",
+          },
+          {
+            title: {
+              en: "Complete 8-Part System Overview",
+              el: "Πλήρης Επισκόπηση Σύνθεσης",
+            },
+            description: {
+              en: "Full component breakdown with total pricing, wattage calculation, build saving, technical evaluation, and one-click cart transfer.",
+              el: "Αναλυτική σύνοψη όλων των εξαρτημάτων με συνολικό κόστος, κατανάλωση, αποθήκευση, τεχνική αξιολόγηση και μεταφορά στο καλάθι.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-9-builder-complete.png",
+          },
+          {
+            title: {
+              en: "Save Custom PC Builds",
+              el: "Αποθήκευση Συνθέσεων PC",
+            },
+            description: {
+              en: "Authenticated users can name and store custom configurations directly in the database to reload or order later.",
+              el: "Οι συνδεδεμένοι χρήστες μπορούν να ονομάσουν και να αποθηκεύσουν τις συνθέσεις τους στη βάση για μελλοντική φόρτωση ή αγορά.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-10-save-build.png",
+          },
+          {
+            title: {
+              en: "User & Admin Authentication",
+              el: "Σύνδεση Χρηστών & Διαχειριστών",
+            },
+            description: {
+              en: "Role-based authentication modal seamlessly routing customers to their account and administrators to the Management Console.",
+              el: "Σύστημα αυθεντικοποίησης βάσει ρόλων που κατευθύνει τους πελάτες στον λογαριασμό τους και τους διαχειριστές στο Management Console.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-11-login.png",
+          },
+          {
+            title: {
+              en: "Customer Account Registration",
+              el: "Δημιουργία Λογαριασμού Πελάτη",
+            },
+            description: {
+              en: "Complete onboarding form capturing contact details and shipping address with input validation.",
+              el: "Πλήρης φόρμα εγγραφής με καταχώριση στοιχείων επικοινωνίας και διεύθυνσης αποστολής.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-12-register.png",
+          },
+          {
+            title: {
+              en: "User Profile & Address Management",
+              el: "Προφίλ & Διεύθυνση Αποστολής",
+            },
+            description: {
+              en: "Account dashboard allowing users to view or edit personal and shipping details, or permanently delete their account.",
+              el: "Πίνακας λογαριασμού για προβολή και επεξεργασία προσωπικών στοιχείων και διεύθυνσης ή οριστική διαγραφή λογαριασμού.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-13-profile.png",
+          },
+          {
+            title: {
+              en: "Saved Builds Library",
+              el: "Βιβλιοθήκη Αποθηκευμένων Builds",
+            },
+            description: {
+              en: "View all saved PC configurations with full part summaries and reload any build back into the PC Builder with one click.",
+              el: "Προβολή όλων των αποθηκευμένων συνθέσεων με αναλυτική λίστα εξαρτημάτων και άμεση επαναφόρτωση στον PC Builder.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-14-saved-builds.png",
+          },
+          {
+            title: {
+              en: "Technician Evaluation & FPS Estimator",
+              el: "Γνώμη Τεχνικού & Εκτίμηση FPS",
+            },
+            description: {
+              en: "Automated hardware audit providing Performance/Value/Balance scores, bottleneck detection, 1080p/1440p/4K FPS benchmarks, and thermal/airflow advice.",
+              el: "Αυτοματοποιημένος τεχνικός έλεγχος με βαθμολογίες, ανίχνευση bottleneck, εκτιμήσεις FPS (1080p/1440p/4K) και συμβουλές συμβατότητας/airflow.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-15-tech-review.png",
+          },
+          {
+            title: {
+              en: "Shopping Cart & Quantity Controls",
+              el: "Καλάθι Αγορών",
+            },
+            description: {
+              en: "Itemized cart with real-time quantity adjustments, automatic free-shipping threshold calculation, and order summary.",
+              el: "Αναλυτικό καλάθι αγορών με αυξομείωση ποσοτήτων, αυτόματο υπολογισμό δωρεάν μεταφορικών και σύνοψη παραγγελίας.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-16-cart.png",
+          },
+          {
+            title: {
+              en: "Multi-Step Checkout",
+              el: "Ολοκλήρωση Παραγγελίας (Checkout)",
+            },
+            description: {
+              en: "Pre-filled recipient and shipping details supporting courier or store pickup, card/COD/bank transfer payments, and receipt/invoice selection.",
+              el: "Προσυμπληρωμένα στοιχεία αποστολής με επιλογή courier ή παραλαβής από κατάστημα, τρόπους πληρωμής και έκδοση απόδειξης ή τιμολογίου.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-17-checkout.png",
+          },
+          {
+            title: {
+              en: "Transactional Order Confirmation",
+              el: "Επιβεβαίωση Καταχώρισης Παραγγελίας",
+            },
+            description: {
+              en: "Instant order confirmation dialog displaying the unique order ID and total amount upon atomic database commit.",
+              el: "Άμεση επιβεβαίωση παραγγελίας με μοναδικό αριθμό παραγγελίας και τελικό ποσό μετά την ολοκλήρωση της συναλλαγής.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-18-order-success.png",
+          },
+          {
+            title: { en: "Customer Order History", el: "Ιστορικό Παραγγελιών" },
+            description: {
+              en: "Expandable order history displaying confirmation status, timestamps, itemized hardware breakdown, and totals.",
+              el: "Αναλυτικό ιστορικό παραγγελιών με κατάσταση επιβεβαίωσης, ημερομηνία, λίστα εξαρτημάτων και κόστος.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-19-order-history.png",
+          },
+          {
+            title: {
+              en: "Admin Console — Inventory Management",
+              el: "Admin Console — Διαχείριση Αποθέματος",
+            },
+            description: {
+              en: "Administrative dashboard for full CRUD management of the product catalog, pricing, and real-time stock quantities.",
+              el: "Περιβάλλον διαχείρισης για πλήρεις ενέργειες CRUD στον κατάλογο προϊόντων, τις τιμές και το απόθεμα.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-20-admin-catalog.png",
+          },
+          {
+            title: {
+              en: "AI-Assisted JSON Spec Auto-Fill",
+              el: "AI Συμπλήρωση Τεχνικών Χαρακτηριστικών",
+            },
+            description: {
+              en: "Admins enter a hardware model name and category to automatically fetch and populate structured JSON technical specifications.",
+              el: "Εισαγωγή ονόματος και κατηγορίας εξαρτήματος για αυτόματη ανάκτηση και συμπλήρωση δομημένων τεχνικών χαρακτηριστικών σε JSON.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-21-admin-ai-specs.png",
+          },
+          {
+            title: {
+              en: "Product & Stock Editing",
+              el: "Επεξεργασία Προϊόντος & Τιμών",
+            },
+            description: {
+              en: "Streamlined modal for updating product prices, stock levels, and JSON attributes directly in Oracle Database.",
+              el: "Παράθυρο επεξεργασίας για άμεση ενημέρωση τιμής, αποθέματος και χαρακτηριστικών JSON στη βάση Oracle.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-22-admin-edit.png",
+          },
+          {
+            title: {
+              en: "Database Trigger Audit Log",
+              el: "Ιστορικό Ενεργειών (Database Triggers)",
+            },
+            description: {
+              en: "Real-time system audit trail automatically populated by Oracle Database triggers on every product, order, or customer mutation.",
+              el: "Αρχείο καταγραφής ενεργειών που ενημερώνεται αυτόματα από triggers της βάσης Oracle σε κάθε αλλαγή προϊόντων, παραγγελιών ή πελατών.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-23-admin-audit.png",
+          },
+          {
+            title: {
+              en: "Warehouse & Low-Stock Reports",
+              el: "Αναφορές Καταστήματος & Αποθήκης",
+            },
+            description: {
+              en: "Parameterized SQL reporting tool identifying low-stock components below a configurable inventory threshold.",
+              el: "Εργαλείο αναφορών με παραμετροποιήσιμο όριο αποθέματος για τον εντοπισμό εξαρτημάτων που χρειάζονται αναπλήρωση.",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-24-admin-reports.png",
+          },
+          {
+            title: {
+              en: "Oracle Concurrency & Locking Diagnostics",
+              el: "Διαγνωστικά Συναλλαγών & Locking (Oracle)",
+            },
+            description: {
+              en: "Live multi-session simulation demonstrating Lost Update prevention on Oracle DB using PESSIMISTIC_WRITE (SELECT ... FOR UPDATE) and rollback handling.",
+              el: "Ζωντανή προσομοίωση ταυτόχρονων συναλλαγών (Session A & B) στην Oracle DB που αποδεικνύει την αποτροπή διπλής πώλησης με PESSIMISTIC_WRITE (SELECT ... FOR UPDATE).",
+            },
+            type: "monitor",
+            mediaUrl: "/images/omnirig-25-admin-diagnostics.png",
+          },
+        ],
+      },
+    ],
+  },
 ];
