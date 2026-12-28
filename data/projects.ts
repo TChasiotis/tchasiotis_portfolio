@@ -40,6 +40,11 @@ export const projectsData: Ecosystem[] = [
     roles: [
       { en: "Creator & Owner", el: "Δημιουργός & Ιδιοκτήτης" },
       { en: "Full-Stack Developer", el: "Full-Stack Προγραμματιστής" },
+      { en: "UI/UX & Graphic Designer", el: "UI/UX & Graphic Designer" },
+      {
+        en: "System & Database Architect",
+        el: "Αρχιτέκτονας Συστημάτων & Βάσεων Δεδομένων",
+      },
     ],
     releaseDate: "2026-09",
     platforms: ["Web"],
@@ -162,7 +167,13 @@ export const projectsData: Ecosystem[] = [
     },
     team: ["Thomas Chasiotis"],
     roles: [
+      { en: "Creator", el: "Δημιουργός" },
       { en: "Full-Stack Developer", el: "Full-Stack Προγραμματιστής" },
+      { en: "UI/UX & Graphic Designer", el: "UI/UX & Graphic Designer" },
+      {
+        en: "System & Database Architect",
+        el: "Αρχιτέκτονας Συστημάτων & Βάσεων Δεδομένων",
+      },
       { en: "IT & Tech Support", el: "Τεχνική Υποστήριξη & IT" },
     ],
     releaseDate: "2025-11",
@@ -498,6 +509,11 @@ export const projectsData: Ecosystem[] = [
     roles: [
       { en: "Creator & Owner", el: "Δημιουργός & Ιδιοκτήτης" },
       { en: "Full-Stack Developer", el: "Full-Stack Προγραμματιστής" },
+      { en: "UI/UX & Graphic Designer", el: "UI/UX & Graphic Designer" },
+      {
+        en: "System & Database Architect",
+        el: "Αρχιτέκτονας Συστημάτων & Βάσεων Δεδομένων",
+      },
     ],
     releaseDate: "2026-03",
     platforms: ["Desktop", "Mobile"],
@@ -927,10 +943,11 @@ export const projectsData: Ecosystem[] = [
       en: "A PC hardware e-commerce platform and real-time compatibility PC builder built in JavaFX, Hibernate, and Oracle Database.",
       el: "Πλατφόρμα e-shop εξαρτημάτων PC και PC Builder με έλεγχο συμβατότητας σε πραγματικό χρόνο, σε JavaFX, Hibernate και Oracle Database.",
     },
-    team: ["Thomas Chasiotis", "John Pelitis"], // πρόσθεσε και τον συμφοιτητή σου αν θέλεις
+    team: ["Thomas Chasiotis", "John Pelitis"],
     roles: [
+      { en: "Co-Creator", el: "Συνδημιουργός" },
       { en: "FrontEnd Developer", el: "Προγραμματιστής FrontEnd" },
-      { en: "Graphic Designer", el: "Σχεδιαστής Γραφικών" },
+      { en: "UI/UX & Graphic Designer", el: "UI/UX & Graphic Designer" },
     ],
     releaseDate: "2026-12",
     platforms: ["Desktop"],
