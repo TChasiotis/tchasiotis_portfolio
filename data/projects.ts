@@ -960,8 +960,8 @@ export const projectsData: Ecosystem[] = [
     ],
     apps: [
       {
-        id: "omnirig-desktop",
-        title: { en: "Desktop App (JavaFX)", el: "Desktop App (JavaFX)" },
+        id: "omnirig-customer",
+        title: { en: "Customer Storefront", el: "Εφαρμογή Πελατών" },
         features: [
           {
             title: {
@@ -982,7 +982,7 @@ export const projectsData: Ecosystem[] = [
             },
             description: {
               en: "Dynamic category-specific filters (socket, core count, L3 cache, price range, availability) paired with multi-option sorting.",
-              el: "Δυναμικά φίλτρα ανά κατηγορία (socket, πυρήνες, L3 cache, εύρος τιμής, διαθεσιμότητα) σε συνδυασμό με επιλογές ταξινόμησης.",
+              el: "Δυναμικά φίλτρα ανά κατηγορία (socket, πυρήνες, L3 cache, εύρος τιμής, διαθεσιμότητα) σε συνδυμό με επιλογές ταξινόμησης.",
             },
             type: "monitor",
             mediaUrl: "/images/omnirig-2-filters.png",
@@ -1041,7 +1041,7 @@ export const projectsData: Ecosystem[] = [
               el: "Αυτόματη Σύνθεση βάσει Budget",
             },
             description: {
-              en: "Users enter a target budget in euros and the configurator automatically generates balanced, 100% compatible builds.",
+              en: "Users enter a target budget in euros and the configurator automatically generates balanced, compatible builds.",
               el: "Ο χρήστης εισάγει το συνολικό budget σε ευρώ και το σύστημα παράγει αυτόματα συμβατές συνθέσεις υπολογιστή.",
             },
             type: "monitor",
@@ -1188,10 +1188,16 @@ export const projectsData: Ecosystem[] = [
             type: "monitor",
             mediaUrl: "/images/omnirig-19-order-history.png",
           },
+        ],
+      },
+      {
+        id: "omnirig-admin",
+        title: { en: "Admin Management Console", el: "Πίνακας Ελέγχου Admin" },
+        features: [
           {
             title: {
-              en: "Admin Console — Inventory Management",
-              el: "Admin Console — Διαχείριση Αποθέματος",
+              en: "Inventory & Catalog Management",
+              el: "Διαχείριση Καταλόγου & Αποθέματος",
             },
             description: {
               en: "Administrative dashboard for full CRUD management of the product catalog, pricing, and real-time stock quantities.",
