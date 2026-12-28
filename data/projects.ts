@@ -363,41 +363,92 @@ export const projectsData: Ecosystem[] = [
           {
             title: { en: "Centralized Catalog", el: "Κεντρικός Κατάλογος" },
             description: {
-              en: "The control center. Admins can view the entire digital catalog, monitor prices, and initiate quick edits directly from their smartphone.",
-              el: "Το κέντρο ελέγχου. Η διεύθυνση βλέπει τον ψηφιακό κατάλογο και κάνει γρήγορες επεξεργασίες απευθείας από το κινητό.",
+              en: "The control center. Admins can view the entire digital catalog by category, monitor prices, and initiate quick edits directly from their smartphone.",
+              el: "Το κέντρο ελέγχου. Η διεύθυνση βλέπει τον ψηφιακό κατάλογο ανά κατηγορία και κάνει γρήγορες επεξεργασίες απευθείας από το κινητό.",
             },
             type: "mobile-portrait",
             mediaUrl: "/images/admin-list.jpg",
           },
           {
-            title: { en: "Product Data Entry", el: "Εισαγωγή Δεδομένων" },
+            title: {
+              en: "Quick Edit & Stock Availability",
+              el: "Γρήγορη Επεξεργασία & Διαθεσιμότητα",
+            },
             description: {
-              en: "A clean, form-based approach to adding new items, handling everything from descriptions to precise measurement units (Pieces, Kilos).",
-              el: "Καθαρό UI για προσθήκη νέων προϊόντων, υποστηρίζοντας διαφορετικές μονάδες μέτρησης (Τεμάχια, Κιλά, Μερίδες).",
+              en: "Instant item updates supporting price changes, unit adjustments, a one-tap 'Out of Stock' toggle that hides items from customers, and 'Top 10' featuring.",
+              el: "Άμεση τροποποίηση τιμής και μονάδας μέτρησης, διακόπτης «Εξαντλήθηκε» που κρύβει αυτόματα το προϊόν από τον κατάλογο και σήμανση «Top 10».",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/admin-new.jpg",
+            mediaUrl: "/images/admin-edit-product.jpg",
           },
           {
             title: {
-              en: "AI-Powered Multilingualism",
-              el: "Τεχνητή Νοημοσύνη",
+              en: "Allergen & Dietary Management",
+              el: "Διαχείριση Αλλεργιογόνων",
             },
             description: {
-              en: "To support the 8-language customer app, the admin panel utilizes AI to automatically translate and populate new product descriptions instantly.",
-              el: "Για την υποστήριξη των 8 γλωσσών του πελάτη, το σύστημα αξιοποιεί AI για να μεταφράζει αυτόματα τις περιγραφές των νέων προϊόντων.",
+              en: "Granular dietary and allergen toggles per product (Vegan, Gluten-Free, Egg, Dairy, Nuts, Soy) synced directly to the customer menu.",
+              el: "Αναλυτικοί διακόπτες αλλεργιογόνων και διατροφικών ενδείξεων ανά προϊόν (Vegan, Χωρίς Γλουτένη, Αυγό, Γαλακτοκομικά, Ξηροί Καρποί, Σόγια).",
             },
             type: "mobile-portrait",
-            mediaUrl: "/images/admin-ai.jpg",
+            mediaUrl: "/images/admin-allergens.jpg",
           },
           {
-            title: { en: "Live Layout Sorter", el: "Δυναμική Ταξινόμηση" },
+            title: {
+              en: "In-Category Product Ordering",
+              el: "Ταξινόμηση Προϊόντων",
+            },
+            description: {
+              en: "Fine-grained control over item display order within each category using quick priority controls to highlight featured items.",
+              el: "Πλήρης έλεγχος της σειράς εμφάνισης των προϊόντων μέσα σε κάθε κατηγορία με βέλη άμεσης μετακίνησης κορυφής ή θέσης.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-product-sort.jpg",
+          },
+          {
+            title: {
+              en: "Live Layout Sorter",
+              el: "Δυναμική Ταξινόμηση Κατηγοριών",
+            },
             description: {
               en: "Admins maintain full control over the UI. Categories can be toggled on/off or reordered in real-time to match physical store availability.",
               el: "Πλήρης έλεγχος του UI. Οι κατηγορίες κρύβονται ή αλλάζουν σειρά (πάνω/κάτω) σε πραγματικό χρόνο για να αντικατοπτρίζουν τη βιτρίνα του μαγαζιού.",
             },
             type: "mobile-portrait",
             mediaUrl: "/images/admin-sort.jpg",
+          },
+          {
+            title: { en: "Product Data Entry", el: "Εισαγωγή Νέου Προϊόντος" },
+            description: {
+              en: "A clean, form-based workflow for creating new menu items with Greek titles and detailed customer-facing descriptions.",
+              el: "Καθαρή φόρμα για την προσθήκη νέων προϊόντων με τίτλο και αναλυτική περιγραφή στα ελληνικά.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-new.jpg",
+          },
+          {
+            title: {
+              en: "Pricing, Units & Category Assignment",
+              el: "Τιμολόγηση & Μονάδες Μέτρησης",
+            },
+            description: {
+              en: "Flexible pricing setup supporting multiple measurement units (Piece, Kilo, Portion) and instant category assignment.",
+              el: "Ευέλικτος ορισμός τιμής με υποστήριξη διαφορετικών μονάδων μέτρησης (Κομμάτι, Κιλό, Μερίδα) και ανάθεση κατηγορίας.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-new-units.jpg",
+          },
+          {
+            title: {
+              en: "AI-Powered Multilingualism",
+              el: "Τεχνητή Νοημοσύνη (8 Γλώσσες)",
+            },
+            description: {
+              en: "To support the 8-language customer app, the admin panel utilizes AI to automatically translate and populate new product descriptions with live quota tracking.",
+              el: "Για την υποστήριξη των 8 γλωσσών του πελάτη, το σύστημα αξιοποιεί AI για αυτόματη μετάφραση περιγραφών με παρακολούθηση ορίων χρήσης.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-ai.jpg",
           },
           {
             title: { en: "Integrated WarehouseOps", el: "Διαχείριση Αποθήκης" },
@@ -407,6 +458,30 @@ export const projectsData: Ecosystem[] = [
             },
             type: "mobile-portrait",
             mediaUrl: "/images/admin-stock.jpg",
+          },
+          {
+            title: {
+              en: "Custom Warehouse Items",
+              el: "Νέα Είδη & Κατηγορίες Αποθήκης",
+            },
+            description: {
+              en: "Admins can dynamically create new packaging categories and stock items on the fly as store supply needs evolve.",
+              el: "Δυναμική προσθήκη νέων ειδών και κατηγοριών συσκευασίας απευθείας από την εφαρμογή ανάλογα με τις ανάγκες του καταστήματος.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-stock-add.jpg",
+          },
+          {
+            title: {
+              en: "Store Settings & Service Fee",
+              el: "Γενικές Ρυθμίσεις Καταστήματος",
+            },
+            description: {
+              en: "Centralized store configuration allowing managers to adjust table service fees per order in real time.",
+              el: "Κεντρικές ρυθμίσεις λειτουργίας που επιτρέπουν την παραμετροποίηση της χρέωσης τραπεζιού (Service Fee) ανά παραγγελία.",
+            },
+            type: "mobile-portrait",
+            mediaUrl: "/images/admin-settings.jpg",
           },
         ],
       },
